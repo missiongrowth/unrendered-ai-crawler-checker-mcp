@@ -1,7 +1,7 @@
 {
   "name": "unrendered",
   "displayName": "Unrendered: AI Crawler Checker",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "Check which page content AI crawlers like GPTBot and ClaudeBot can't read. Compares a page's raw HTML with the rendered page in your own Chrome, and shows robots.txt rules and server answers per AI bot.",
   "author": {
     "name": "Mission Growth",
