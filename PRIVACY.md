@@ -1,8 +1,8 @@
 # Unrendered privacy policy
 
-Last updated: 2026-10-01
+Last updated: 2026-12-29
 
-Unrendered is a Chrome extension made by Mission Growth. It compares a page's raw HTML with its rendered HTML. Everything happens in your browser.
+Unrendered is a browser extension made by Mission Growth. It compares a page's raw HTML with its rendered HTML. Everything happens in your browser.
 
 ## What the extension reads
 
