@@ -55,7 +55,8 @@ async function debuggingPort(profile: string): Promise<number> {
 export async function launchExtension(extensionDir: string): Promise<Extension> {
   const profile = mkdtempSync(join(tmpdir(), "unrendered-profile-"));
   const ctx = await chromium.launchPersistentContext(profile, {
-    channel: "chromium",
+    // E2E_BROWSER runs the same tests in another Chromium browser, such as Edge or Opera.
+    ...(process.env["E2E_BROWSER"] ? { executablePath: process.env["E2E_BROWSER"] } : { channel: "chromium" }),
     headless: true,
     args: [`--disable-extensions-except=${extensionDir}`, `--load-extension=${extensionDir}`, "--remote-debugging-port=0"],
   });

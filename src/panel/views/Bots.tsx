@@ -162,7 +162,7 @@ export function BotsView({ run, onRun, product, host }: { run: BotRun; onRun: ()
             {running ? `Checking robots.txt and ${String(probedAgents().length)} user-agents…` : ""}
           </span>
         </div>
-        {run.status === "idle" && <p class="muted">Chrome will ask to let {product} access {host}. It's needed to send requests with other user-agents.</p>}
+        {run.status === "idle" && <p class="muted">Your browser will ask to let {product} access {host}. It's needed to send requests with other user-agents.</p>}
         {run.status === "denied" && (
           <p class="error" role="alert">
             Access to {run.host} was not allowed, so the bot check can't run.

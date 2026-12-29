@@ -127,3 +127,11 @@ Requested at runtime for the analysed site only, when the user clicks "Check bot
 - Certify all three: not sold to third parties; not used or transferred for purposes unrelated to the single purpose; not used or transferred to determine creditworthiness or for lending.
 
 **Privacy policy URL:** the public copy of `PRIVACY.md` on missiongrowth.io, once it is live.
+
+# Other stores
+
+All three listings use the same name, privacy URL and support page as above.
+
+- **Microsoft Edge Add-ons:** the description above with "for Microsoft Edge", logo `logo-300x300.png`, the 1280 × 800 screenshots. Upload screenshots one at a time to keep their order.
+- **Firefox Add-ons:** package from `pnpm zip:firefox`. Attach a zip of the source to every version, because the code is bundled.
+- **Opera add-ons:** the same build as Chrome. Category Developer Tools, icon `opera/icon-64x64.png`, screenshots in `opera/` (800 × 600 at most, taken in Opera). The version page needs a source link that matches the package, and build instructions. "Opera" may not appear in the name.

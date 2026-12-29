@@ -111,7 +111,7 @@ Text is compared as words, so symbols such as ⌘ are not counted. The MCP serve
 - Text inside iframes is not included.
 - Raw HTML over 5 MB is cut at 5 MB.
 - The page is measured at one width. The side panel narrows it, which can change what is hidden.
-- Chrome does not let extensions read its own pages, the Chrome Web Store or PDFs.
+- Browsers do not let extensions read their own settings pages, their extension stores or PDFs.
 
 ## Build from source
 
@@ -123,6 +123,15 @@ pnpm build
 ```
 
 Open `chrome://extensions`, turn on Developer mode, click "Load unpacked" and choose the `dist` folder.
+
+For Firefox 140 or later:
+
+```sh
+pnpm install --frozen-lockfile
+pnpm build:firefox
+```
+
+The extension is written to `dist-firefox`. Open `about:debugging#/runtime/this-firefox`, click "Load Temporary Add-on" and choose `dist-firefox/manifest.json`. Release builds use Node.js 24.24.0 and pnpm 10.34.6.
 
 `pnpm check` runs the type check, lint, unit tests, build and the Playwright tests. The Playwright tests need Chromium once: `pnpm exec playwright install chromium`.
 

@@ -54,7 +54,12 @@ function settle(start: number): Promise<Settled> {
 
 export type ShadowRootOf = (el: Element) => ShadowRoot | null;
 
-const openOrClosedShadowRoot: ShadowRootOf = (el) => (el instanceof HTMLElement ? (chrome.dom.openOrClosedShadowRoot(el) ?? null) : null);
+/** Firefox has no `chrome.dom`; its content scripts read the same root from the element. */
+const openOrClosedShadowRoot: ShadowRootOf = (el) => {
+  if (!(el instanceof HTMLElement)) return null;
+  if ("openOrClosedShadowRoot" in el) return el.openOrClosedShadowRoot as ShadowRoot | null;
+  return chrome.dom.openOrClosedShadowRoot(el) ?? null;
+};
 
 /** Parent in the composed tree: slot, then shadow host, then light parent. */
 function composedParent(el: Element): Element | null {

@@ -16,7 +16,7 @@ declare module "node:path" {
   export function join(...parts: string[]): string;
   export function resolve(...parts: string[]): string;
 }
-declare const process: { execPath: string };
+declare const process: { execPath: string; env: Record<string, string | undefined> };
 interface ImportMeta {
   readonly dirname: string;
 }

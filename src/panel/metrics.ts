@@ -88,7 +88,7 @@ export function notices(report: OkReport, snapshot: Snapshot): string[] {
     out.push(`The raw HTML has more text when your cookies are sent (+${String(Math.round(report.cookieLift * 100))} points). Crawlers send no cookies, so the numbers above use none.`);
   }
   if (!snapshot.settled) out.push(`The page was still changing after ${seconds} s. The snapshot is from that moment.`);
-  if (snapshot.translated) out.push("Chrome is translating this page, so rendered text may not match the raw HTML. Turn translation off and analyse again.");
+  if (snapshot.translated) out.push("The browser is translating this page, so rendered text may not match the raw HTML. Turn translation off and analyse again.");
   if (snapshot.iframes > 0) out.push(`${plural(snapshot.iframes, "iframe on this page is", "iframes on this page are")} not included.`);
   if (report.unparsedDataScripts > 0) {
     out.push(`${plural(report.unparsedDataScripts, "data script", "data scripts")} could not be read, so text in them was not checked.`);

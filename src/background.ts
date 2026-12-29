@@ -14,11 +14,18 @@ const clearRule = () => chrome.declarativeNetRequest.updateSessionRules({ remove
 // A crashed run can leave the session rule behind; the service worker starts here again.
 void clearRule();
 
+/** Firefox has a sidebar instead of Chromium's side panel. */
+function openPanel(tabId: number): void {
+  const { sidebarAction } = chrome as { sidebarAction?: { open: () => Promise<void> } };
+  if (sidebarAction === undefined) void chrome.sidePanel.open({ tabId });
+  else void sidebarAction.open();
+}
+
 chrome.action.onClicked.addListener((tab) => {
   if (tab.id === undefined) return;
   const tabId = tab.id;
   // Must be the first call: the activeTab grant depends on the user gesture still being live.
-  void chrome.sidePanel.open({ tabId });
+  openPanel(tabId);
   const message: AnalyseMessage = { type: "analyse", tabId };
   // Rejects when no panel is listening yet; the panel analyses on load anyway.
   chrome.runtime.sendMessage(message).catch(() => undefined);
@@ -36,6 +43,7 @@ async function fetchRobots(pageUrl: string): Promise<RobotsFetch> {
 }
 
 async function fetchAs(agent: ProbeAgent, req: ProbeRequest): Promise<RawResponse> {
+  // Plain strings, because Firefox does not define the enum objects.
   await chrome.declarativeNetRequest.updateSessionRules({
     removeRuleIds: [RULE_ID],
     addRules: [
@@ -43,15 +51,15 @@ async function fetchAs(agent: ProbeAgent, req: ProbeRequest): Promise<RawRespons
         id: RULE_ID,
         priority: 1,
         action: {
-          type: chrome.declarativeNetRequest.RuleActionType.MODIFY_HEADERS,
+          type: "modifyHeaders",
           requestHeaders: [
-            { header: "user-agent", operation: chrome.declarativeNetRequest.HeaderOperation.SET, value: agent.userAgent },
-            ...CLIENT_HINTS.map((header) => ({ header, operation: chrome.declarativeNetRequest.HeaderOperation.REMOVE })),
+            { header: "user-agent", operation: "set", value: agent.userAgent },
+            ...CLIENT_HINTS.map((header) => ({ header, operation: "remove" as const })),
           ],
         },
         condition: {
           requestDomains: req.hosts,
-          resourceTypes: [chrome.declarativeNetRequest.ResourceType.XMLHTTPREQUEST],
+          resourceTypes: ["xmlhttprequest"],
           tabIds: [chrome.tabs.TAB_ID_NONE],
         },
       },
