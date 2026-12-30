@@ -1,0 +1,18 @@
+{
+  "name": "unrendered",
+  "displayName": "Unrendered: AI Crawler Checker",
+  "version": "1.0.0",
+  "description": "Check which text on a page AI crawlers like GPTBot and ClaudeBot can't read because JavaScript adds it, and which AI bots robots.txt blocks.",
+  "author": {
+    "name": "Mission Growth",
+    "url": "https://missiongrowth.io"
+  },
+  "homepage": "https://missiongrowth.io",
+  "repository": "https://github.com/missiongrowth/unrendered-ai-crawler-checker-mcp",
+  "license": "AGPL-3.0-only",
+  "keywords": ["seo", "ai-search", "crawlers", "javascript-rendering", "robots-txt", "gptbot"],
+  "icon": "./assets/logo.svg",
+  "documentationUrl": "https://missiongrowth.io/tools/unrendered",
+  "supportUrl": "https://github.com/missiongrowth/unrendered-ai-crawler-checker-mcp/issues",
+  "privacyPolicyUrl": "https://missiongrowth.io/tools/unrendered/privacy"
+}
