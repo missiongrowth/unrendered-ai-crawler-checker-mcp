@@ -2,7 +2,7 @@
 
 <img src="src/icons/icon-128.png" alt="" width="80" height="80">
 
-# Unrendered: AI Crawler Checker (Chrome Extension + MCP Server)
+# Unrendered: AI Crawler Checker (Browser Extension + MCP Server)
 
 **Check what AI crawlers like GPTBot and ClaudeBot can read on any page.**
 
@@ -10,6 +10,7 @@ Unrendered compares a page's raw HTML with its rendered HTML,<br>
 so you can see which content only appears after JavaScript runs.
 
 [![Chrome Web Store](https://img.shields.io/chrome-web-store/v/pboobaoffcajjmbeimkkkodfgpaopegm?label=Chrome%20Web%20Store&color=0B57D0)](https://chromewebstore.google.com/detail/unrendered-ai-crawler-che/pboobaoffcajjmbeimkkkodfgpaopegm)
+[![Edge Add-ons](https://img.shields.io/badge/Edge%20Add--ons-available-0B57D0)](https://microsoftedge.microsoft.com/addons/detail/ldnnlpgodpfmmmgeemcdheigiicinceh)
 [![npm](https://img.shields.io/npm/v/unrendered-mcp?label=unrendered-mcp&color=CB3837)](https://www.npmjs.com/package/unrendered-mcp)
 [![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue)](LICENSE)
 
@@ -27,9 +28,9 @@ Unrendered shows that gap on the page itself: how much of the main content is in
 
 ## Install
 
-### Chrome extension
+### Browser extension
 
-[**Add to Chrome**](https://chromewebstore.google.com/detail/unrendered-ai-crawler-che/pboobaoffcajjmbeimkkkodfgpaopegm), open any page and click the icon. The side panel opens with the result.
+[**Add to Chrome**](https://chromewebstore.google.com/detail/unrendered-ai-crawler-che/pboobaoffcajjmbeimkkkodfgpaopegm) or [**Add to Edge**](https://microsoftedge.microsoft.com/addons/detail/ldnnlpgodpfmmmgeemcdheigiicinceh), open any page and click the icon. The side panel opens with the result.
 
 ### MCP server
 
