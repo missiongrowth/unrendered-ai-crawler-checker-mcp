@@ -23,17 +23,17 @@
   },
   "dependencies": {
     "google-robotstxt-parser": "1.2.0",
-    "preact": "10.29.8"
+    "preact": "11.3.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@playwright/test": "1.63.0",
-    "@types/chrome": "0.3.4",
+    "@playwright/test": "1.66.1",
+    "@types/chrome": "0.3.10",
     "esbuild": "0.28.2",
-    "eslint": "10.11.0",
-    "geist": "1.7.2",
-    "typescript": "6.0.3",
-    "typescript-eslint": "8.71.0",
-    "vitest": "5.0.2"
+    "eslint": "10.17.0",
+    "geist": "1.10.0",
+    "typescript": "7.1.2",
+    "typescript-eslint": "8.79.0",
+    "vitest": "5.1.2"
   }
 }
